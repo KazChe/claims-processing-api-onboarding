@@ -1,5 +1,5 @@
 $kind: http-request
-description: ""
+id: aba9b9d1-6ee4-44ab-a985-a3419027ce28
 url: "{{baseUrl}}/claims/:claimId/settlement"
 method: GET
 headers:
@@ -9,6 +9,5 @@ pathVariables:
 body:
   type: text
   content: ""
-settings: {}
 examples: ./.resources/Get settlement status.resources/examples
 order: 2000

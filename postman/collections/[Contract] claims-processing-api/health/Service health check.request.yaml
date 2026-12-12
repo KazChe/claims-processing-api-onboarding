@@ -1,5 +1,5 @@
 $kind: http-request
-description: ""
+id: 3963456b-ebab-4736-89ec-882de8e90b9c
 url: "{{baseUrl}}/health"
 method: GET
 headers:
@@ -7,6 +7,5 @@ headers:
 body:
   type: text
   content: ""
-settings: {}
 examples: ./.resources/Service health check.resources/examples
 order: 1000

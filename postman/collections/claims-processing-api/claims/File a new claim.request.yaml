@@ -1,4 +1,5 @@
 $kind: http-request
+id: 0887154c-1d5d-4adc-9714-5ce280d3cfb6
 description: |
   Creates a new insurance claim with incident details, policy reference,
   and initial damage assessment. Triggers automated triage and routing.
@@ -27,6 +28,5 @@ body:
         "email": "jane.smith@example.com"
       }
     }
-settings: {}
 examples: ./.resources/File a new claim.resources/examples
-order: 1000
+order: 2000

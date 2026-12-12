@@ -1,4 +1,5 @@
 $kind: http-example
+id: 431a05f1-a001-427a-ae05-39da13d634a3
 request:
   url: "{{baseUrl}}/claims/:claimId"
   method: GET

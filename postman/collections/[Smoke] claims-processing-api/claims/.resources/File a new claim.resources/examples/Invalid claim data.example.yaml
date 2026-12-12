@@ -1,4 +1,5 @@
 $kind: http-example
+id: 9d2bc8de-f507-4ffc-a069-811f8c5a57c8
 request:
   url: "{{baseUrl}}/claims"
   method: POST

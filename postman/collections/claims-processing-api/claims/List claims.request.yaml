@@ -1,4 +1,5 @@
 $kind: http-request
+id: 0928fbd9-9047-45fd-b3b2-94c38902afe6
 description: Returns paginated claims with optional filtering by status, line of business, or date range.
 url: "{{baseUrl}}/claims?status=triaged&lineOfBusiness=workers_comp&filedAfter=1956-02-13&filedBefore=1956-02-13&limit=25&offset=0"
 method: GET
@@ -14,6 +15,5 @@ queryParams:
 body:
   type: text
   content: ""
-settings: {}
 examples: ./.resources/List claims.resources/examples
-order: 2000
+order: 3000

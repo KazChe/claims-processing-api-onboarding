@@ -1,7 +1,7 @@
 name: claims-processing-api - dev
 values:
   - key: baseUrl
-    value: https://claims-api-dev.example.com/v3
+    value: https://347b5ef0-91e6-4596-9c16-1b6195b24c57.mock.pstmn.io
   - key: CI
     value: 'false'
   - key: RESPONSE_TIME_THRESHOLD

@@ -1,4 +1,5 @@
 $kind: collection
+id: 55243b51-ad35-505d-ace4-0fb6db15a27c
 description: |-
   API for managing insurance claims from initial filing through adjudication
   and settlement. Handles property, auto, and liability claims across
@@ -20,10 +21,11 @@ description: |-
   Contact Support:
    Name: Insurance Engineering Team
    Email: insurance-engineering@example.com
+  x-pm-onboarding-content-receipt: {"schemaVersion":1,"algorithm":"sha256","digest":"4af7a5b738fd64ecf5e56608a9d3be744fb68b38d3d09a2db273de41e5c46871"}
 variables:
   baseUrl: https://claims-api.example.com/v3
 auth:
-  - id: cea0d3f3-4b4b-4964-a132-8da16f7cdc35
+  - id: 937b1ce4-8b80-44b8-aa2b-e2b61a3dc0d1
     type: apikey
     name: apikey auth
     credentials:

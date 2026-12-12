@@ -1,4 +1,5 @@
 $kind: http-example
+id: 199f4b5a-3c61-4d9b-b66a-a468e08432bc
 request:
   url: "{{baseUrl}}/claims?status=triaged&lineOfBusiness=workers_comp&filedAfter=1956-02-13&filedBefore=1956-02-13&limit=25&offset=0"
   method: GET

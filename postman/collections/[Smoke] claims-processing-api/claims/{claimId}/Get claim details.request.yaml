@@ -1,5 +1,5 @@
 $kind: http-request
-description: ""
+id: 47ebd1d0-e664-4ef6-b93e-2337f198c226
 url: "{{baseUrl}}/claims/:claimId"
 method: GET
 headers:
@@ -37,6 +37,5 @@ scripts:
           }
       });
     language: text/javascript
-settings: {}
 examples: ./.resources/Get claim details.resources/examples
-order: 1000
+order: 3000
