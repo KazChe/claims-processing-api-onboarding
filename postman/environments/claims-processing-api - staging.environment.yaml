@@ -1,0 +1,8 @@
+name: claims-processing-api - staging
+values:
+  - key: baseUrl
+    value: https://claims-api-staging.example.com/v3
+  - key: CI
+    value: 'false'
+  - key: RESPONSE_TIME_THRESHOLD
+    value: '2000'

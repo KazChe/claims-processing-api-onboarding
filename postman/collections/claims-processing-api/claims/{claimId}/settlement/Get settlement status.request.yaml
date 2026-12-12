@@ -1,0 +1,14 @@
+$kind: http-request
+description: ""
+url: "{{baseUrl}}/claims/:claimId/settlement"
+method: GET
+headers:
+  Accept: application/json
+pathVariables:
+  claimId: string
+body:
+  type: text
+  content: ""
+settings: {}
+examples: ./.resources/Get settlement status.resources/examples
+order: 2000

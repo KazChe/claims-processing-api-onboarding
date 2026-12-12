@@ -1,0 +1,26 @@
+workflows:
+  syncSpecToCollection:
+    - spec: ../specs/claims-processing-api-openapi.yaml
+      collection: ../postman/collections/claims-processing-api
+      options:
+        parametersResolution: Example
+        requestNameSource: Fallback
+        folderStrategy: Paths
+      syncOptions:
+        syncExamples: true
+    - spec: ../specs/claims-processing-api-openapi.yaml
+      collection: ../postman/collections/[Smoke] claims-processing-api
+      options:
+        parametersResolution: Example
+        requestNameSource: Fallback
+        folderStrategy: Paths
+      syncOptions:
+        syncExamples: true
+    - spec: ../specs/claims-processing-api-openapi.yaml
+      collection: ../postman/collections/[Contract] claims-processing-api
+      options:
+        parametersResolution: Example
+        requestNameSource: Fallback
+        folderStrategy: Paths
+      syncOptions:
+        syncExamples: true

@@ -1,0 +1,64 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/claims"
+  method: POST
+  headers:
+    - key: Content-Type
+      value: application/json
+    - key: Accept
+      value: application/json
+    - key: X-API-Key
+      value: <API Key>
+      description: "Added as a part of security scheme: apikey"
+  body:
+    type: json
+    content: |-
+      {
+        "policyId": "pol_auto_12345",
+        "lineOfBusiness": "auto",
+        "incidentDate": "2026-02-15",
+        "description": "Rear-end collision at intersection",
+        "estimatedDamage": 8500,
+        "claimantContact": {
+          "name": "Jane Smith",
+          "phone": "+1-555-0123",
+          "email": "jane.smith@example.com"
+        }
+      }
+response:
+  statusCode: 201
+  statusText: Created
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "id": "string",
+        "policyId": "string",
+        "lineOfBusiness": "string",
+        "status": "under_investigation",
+        "incidentDate": "1956-09-27",
+        "description": "string",
+        "estimatedDamage": 8668.456254526973,
+        "filedAt": "1947-07-28T16:55:24.856Z",
+        "updatedAt": "2018-09-20T16:58:10.781Z",
+        "assignedAdjuster": "string",
+        "adjudication": {
+          "claimId": "string",
+          "decision": "string",
+          "approvedAmount": 1726.4342564158142,
+          "adjudicatedAt": "1964-01-30T17:19:47.082Z",
+          "adjusterNotes": "string"
+        },
+        "settlement": {
+          "claimId": "string",
+          "amount": 5288.557272870094,
+          "paymentMethod": "string",
+          "status": "completed",
+          "initiatedAt": "1948-09-12T01:57:08.988Z",
+          "completedAt": "1995-04-24T15:23:25.757Z",
+          "referenceNumber": "string"
+        }
+      }
+order: 1000

@@ -1,0 +1,32 @@
+$kind: collection
+description: |-
+  API for managing insurance claims from initial filing through adjudication
+  and settlement. Handles property, auto, and liability claims across
+  multiple lines of business.
+
+  **Authentication:**
+  - External integrations: OAuth 2.0 (Bearer token)
+  - Internal services: API key (X-API-Key header)
+
+  **Rate Limits:**
+  - Standard: 150 requests/minute
+  - File upload: 20 requests/minute
+
+  **Note:** This service runs on a mixed Lambda/ECS infrastructure and uses
+  GitLab CI for deployments. CI/CD integration patterns differ from the
+  Payments and Lending domains which use GitHub Actions.
+
+
+  Contact Support:
+   Name: Insurance Engineering Team
+   Email: insurance-engineering@example.com
+variables:
+  baseUrl: https://claims-api.example.com/v3
+auth:
+  - id: c50f149e-8f21-421e-8869-32bbfb5f6d92
+    type: apikey
+    name: apikey auth
+    credentials:
+      key: X-API-Key
+      value: "{{apiKey}}"
+      in: header

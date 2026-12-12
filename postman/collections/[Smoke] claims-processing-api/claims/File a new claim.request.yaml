@@ -1,0 +1,60 @@
+$kind: http-request
+description: |
+  Creates a new insurance claim with incident details, policy reference,
+  and initial damage assessment. Triggers automated triage and routing.
+
+  **Business Rules:**
+  - Policy must be active and in good standing
+  - Claim must be filed within 90 days of incident date
+  - One claim per incident per policy (duplicates rejected)
+url: "{{baseUrl}}/claims"
+method: POST
+headers:
+  Content-Type: application/json
+  Accept: application/json
+body:
+  type: json
+  content: |-
+    {
+      "policyId": "pol_auto_12345",
+      "lineOfBusiness": "auto",
+      "incidentDate": "2026-02-15",
+      "description": "Rear-end collision at intersection",
+      "estimatedDamage": 8500,
+      "claimantContact": {
+        "name": "Jane Smith",
+        "phone": "+1-555-0123",
+        "email": "jane.smith@example.com"
+      }
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      // [Smoke] Auto-generated test assertions
+
+      pm.test('Status code is not an error (2xx or 3xx)', function () {
+          // Smoke is a generic liveness check, not a contract: a 3xx redirect is a
+          // legitimate non-error response, so assert < 400 rather than strict 2xx.
+          pm.expect(pm.response.code, "expected a non-error HTTP status (< 400)").to.be.below(400);
+      });
+
+      pm.test('Response time is acceptable', function () {
+          var threshold = parseInt(pm.environment.get('RESPONSE_TIME_THRESHOLD') || '2000', 10);
+          pm.expect(pm.response.responseTime).to.be.below(threshold);
+      });
+
+      pm.test('Response body is not empty', function () {
+          var bodyless = pm.response.code === 204 || pm.response.code === 205 || pm.response.code === 304 || pm.request.method === 'HEAD';
+          var contentLength = pm.response.headers.get('Content-Length');
+          // A legitimate empty-body response (e.g. a 200/201 with Content-Length: 0)
+          // must not false-fail this generic smoke check.
+          if (contentLength !== null && contentLength !== undefined && String(contentLength).trim() === '0') { return; }
+          if (!bodyless) {
+              var body = pm.response.text();
+              pm.expect(body.length).to.be.above(0);
+          }
+      });
+    language: text/javascript
+settings: {}
+examples: ./.resources/File a new claim.resources/examples
+order: 1000

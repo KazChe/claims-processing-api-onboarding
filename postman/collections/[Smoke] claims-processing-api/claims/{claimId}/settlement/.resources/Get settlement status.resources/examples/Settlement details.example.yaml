@@ -1,0 +1,33 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/claims/:claimId/settlement"
+  method: GET
+  headers:
+    - key: Accept
+      value: application/json
+    - key: X-API-Key
+      value: <API Key>
+      description: "Added as a part of security scheme: apikey"
+  pathVariables:
+    claimId: string
+  body:
+    type: text
+    content: ""
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "claimId": "string",
+        "amount": 7622.2369354218245,
+        "paymentMethod": "string",
+        "status": "processing",
+        "initiatedAt": "1982-01-11T04:41:50.775Z",
+        "completedAt": "1948-08-10T07:30:00.345Z",
+        "referenceNumber": "string"
+      }
+order: 1000
