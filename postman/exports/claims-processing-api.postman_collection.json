@@ -1,0 +1,1256 @@
+{
+  "info": {
+    "_postman_id": "b64cefbf-9e3d-5f7c-a88d-b5af440b8d16",
+    "name": "claims-processing-api",
+    "description": "API for managing insurance claims from initial filing through adjudication\nand settlement. Handles property, auto, and liability claims across\nmultiple lines of business.\n\n**Authentication:**\n- External integrations: OAuth 2.0 (Bearer token)\n- Internal services: API key (X-API-Key header)\n\n**Rate Limits:**\n- Standard: 150 requests/minute\n- File upload: 20 requests/minute\n\n**Note:** This service runs on a mixed Lambda/ECS infrastructure and uses\nGitLab CI for deployments. CI/CD integration patterns differ from the\nPayments and Lending domains which use GitHub Actions.\n\n\nContact Support:\n Name: Insurance Engineering Team\n Email: insurance-engineering@example.com\nx-pm-onboarding-content-receipt: {\"schemaVersion\":1,\"algorithm\":\"sha256\",\"digest\":\"992d8dc0fb18c2ec4aef5479035c8bd70e3bfbad35873671a2fdb7f6b0b53869\"}",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "createdAt": "2026-12-12T22:20:02.000Z",
+    "updatedAt": "2026-12-12T22:20:02.000Z",
+    "lastUpdatedBy": "60848297",
+    "uid": "60848297-b64cefbf-9e3d-5f7c-a88d-b5af440b8d16"
+  },
+  "item": [
+    {
+      "name": "claims",
+      "item": [
+        {
+          "name": "{claimId}",
+          "item": [
+            {
+              "name": "adjudicate",
+              "item": [
+                {
+                  "name": "Submit adjudication decision",
+                  "id": "880599c0-f1f3-4d01-b07c-4bcea5fe5135",
+                  "request": {
+                    "method": "POST",
+                    "header": [
+                      {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                      },
+                      {
+                        "key": "Accept",
+                        "value": "application/json"
+                      }
+                    ],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\n  \"decision\": \"partial_approval\",\n  \"approvedAmount\": 3086.007502861321,\n  \"adjusterNotes\": \"string\",\n  \"denialReason\": \"string\",\n  \"isAutomated\": false\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "{{baseUrl}}/claims/:claimId/adjudicate",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "claims",
+                        ":claimId",
+                        "adjudicate"
+                      ],
+                      "variable": [
+                        {
+                          "id": "12c515f2-e9a4-47f2-ba6a-457f7fa326c2",
+                          "key": "claimId",
+                          "value": "string"
+                        }
+                      ]
+                    },
+                    "description": "Records the adjudication decision for a claim. Can be an automated\ndecision from the rules engine or a manual decision from an adjuster.\n"
+                  },
+                  "response": [
+                    {
+                      "id": "b670c8f0-22bc-441e-9c2b-4c8c68bfdb04",
+                      "name": "Adjudication recorded",
+                      "originalRequest": {
+                        "method": "POST",
+                        "header": [
+                          {
+                            "key": "Content-Type",
+                            "value": "application/json"
+                          },
+                          {
+                            "key": "Accept",
+                            "value": "application/json"
+                          },
+                          {
+                            "key": "X-API-Key",
+                            "value": "<API Key>",
+                            "description": "Added as a part of security scheme: apikey"
+                          }
+                        ],
+                        "body": {
+                          "mode": "raw",
+                          "raw": "{\n  \"decision\": \"partial_approval\",\n  \"approvedAmount\": 3086.007502861321,\n  \"adjusterNotes\": \"string\",\n  \"denialReason\": \"string\",\n  \"isAutomated\": false\n}",
+                          "options": {
+                            "raw": {
+                              "language": "json"
+                            }
+                          }
+                        },
+                        "url": {
+                          "raw": "{{baseUrl}}/claims/:claimId/adjudicate",
+                          "host": [
+                            "{{baseUrl}}"
+                          ],
+                          "path": [
+                            "claims",
+                            ":claimId",
+                            "adjudicate"
+                          ],
+                          "variable": [
+                            {
+                              "key": "claimId",
+                              "value": "string"
+                            }
+                          ]
+                        }
+                      },
+                      "status": "OK",
+                      "code": 200,
+                      "_postman_previewlanguage": "json",
+                      "header": [
+                        {
+                          "key": "Content-Type",
+                          "value": "application/json"
+                        }
+                      ],
+                      "cookie": [],
+                      "responseTime": null,
+                      "body": "{\n  \"claimId\": \"string\",\n  \"decision\": \"string\",\n  \"approvedAmount\": 4918.980146758258,\n  \"adjudicatedAt\": \"2006-11-19T12:10:23.076Z\",\n  \"adjusterNotes\": \"string\"\n}",
+                      "createdAt": "2026-12-12T22:20:03.000Z",
+                      "updatedAt": "2026-12-12T22:20:03.000Z",
+                      "uid": "60848297-b670c8f0-22bc-441e-9c2b-4c8c68bfdb04"
+                    },
+                    {
+                      "id": "ee740582-4515-4a59-bf6d-49fcafc11ff1",
+                      "name": "Claim not found",
+                      "originalRequest": {
+                        "method": "POST",
+                        "header": [
+                          {
+                            "key": "Content-Type",
+                            "value": "application/json"
+                          },
+                          {
+                            "key": "X-API-Key",
+                            "value": "<API Key>",
+                            "description": "Added as a part of security scheme: apikey"
+                          }
+                        ],
+                        "body": {
+                          "mode": "raw",
+                          "raw": "{\n  \"decision\": \"partial_approval\",\n  \"approvedAmount\": 3086.007502861321,\n  \"adjusterNotes\": \"string\",\n  \"denialReason\": \"string\",\n  \"isAutomated\": false\n}",
+                          "options": {
+                            "raw": {
+                              "language": "json"
+                            }
+                          }
+                        },
+                        "url": {
+                          "raw": "{{baseUrl}}/claims/:claimId/adjudicate",
+                          "host": [
+                            "{{baseUrl}}"
+                          ],
+                          "path": [
+                            "claims",
+                            ":claimId",
+                            "adjudicate"
+                          ],
+                          "variable": [
+                            {
+                              "key": "claimId",
+                              "value": "string"
+                            }
+                          ]
+                        }
+                      },
+                      "status": "Not Found",
+                      "code": 404,
+                      "_postman_previewlanguage": "text",
+                      "header": [],
+                      "cookie": [],
+                      "responseTime": null,
+                      "body": "",
+                      "createdAt": "2026-12-12T22:20:03.000Z",
+                      "updatedAt": "2026-12-12T22:20:03.000Z",
+                      "uid": "60848297-ee740582-4515-4a59-bf6d-49fcafc11ff1"
+                    },
+                    {
+                      "id": "78466775-b1e4-4b47-ac57-686dea592039",
+                      "name": "Claim already adjudicated",
+                      "originalRequest": {
+                        "method": "POST",
+                        "header": [
+                          {
+                            "key": "Content-Type",
+                            "value": "application/json"
+                          },
+                          {
+                            "key": "X-API-Key",
+                            "value": "<API Key>",
+                            "description": "Added as a part of security scheme: apikey"
+                          }
+                        ],
+                        "body": {
+                          "mode": "raw",
+                          "raw": "{\n  \"decision\": \"partial_approval\",\n  \"approvedAmount\": 3086.007502861321,\n  \"adjusterNotes\": \"string\",\n  \"denialReason\": \"string\",\n  \"isAutomated\": false\n}",
+                          "options": {
+                            "raw": {
+                              "language": "json"
+                            }
+                          }
+                        },
+                        "url": {
+                          "raw": "{{baseUrl}}/claims/:claimId/adjudicate",
+                          "host": [
+                            "{{baseUrl}}"
+                          ],
+                          "path": [
+                            "claims",
+                            ":claimId",
+                            "adjudicate"
+                          ],
+                          "variable": [
+                            {
+                              "key": "claimId",
+                              "value": "string"
+                            }
+                          ]
+                        }
+                      },
+                      "status": "Conflict",
+                      "code": 409,
+                      "_postman_previewlanguage": "text",
+                      "header": [],
+                      "cookie": [],
+                      "responseTime": null,
+                      "body": "",
+                      "createdAt": "2026-12-12T22:20:03.000Z",
+                      "updatedAt": "2026-12-12T22:20:03.000Z",
+                      "uid": "60848297-78466775-b1e4-4b47-ac57-686dea592039"
+                    }
+                  ],
+                  "createdAt": "2026-12-12T22:20:03.000Z",
+                  "updatedAt": "2026-12-12T22:20:03.000Z",
+                  "uid": "60848297-880599c0-f1f3-4d01-b07c-4bcea5fe5135"
+                }
+              ],
+              "id": "c31fbec4-f39f-471b-9a61-c4ed05a85946",
+              "createdAt": "2026-12-12T22:20:03.000Z",
+              "updatedAt": "2026-12-12T22:20:03.000Z",
+              "uid": "60848297-c31fbec4-f39f-471b-9a61-c4ed05a85946"
+            },
+            {
+              "name": "settlement",
+              "item": [
+                {
+                  "name": "Process claim settlement",
+                  "id": "c3ce2c18-128b-4d02-a8a3-586b95e94d88",
+                  "request": {
+                    "method": "POST",
+                    "header": [
+                      {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                      },
+                      {
+                        "key": "Accept",
+                        "value": "application/json"
+                      }
+                    ],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\n  \"paymentMethod\": \"wire\",\n  \"amount\": 1312.6719556748867,\n  \"payeeName\": \"string\",\n  \"payeeAccountId\": \"string\"\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "{{baseUrl}}/claims/:claimId/settlement",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "claims",
+                        ":claimId",
+                        "settlement"
+                      ],
+                      "variable": [
+                        {
+                          "id": "ba7737ed-f81b-436c-a308-57a6bf3e4df0",
+                          "key": "claimId",
+                          "value": "string"
+                        }
+                      ]
+                    },
+                    "description": "Initiates payment processing for an approved claim."
+                  },
+                  "response": [
+                    {
+                      "id": "7589a2e5-e27b-4801-a105-76d5d9d7d88c",
+                      "name": "Settlement initiated",
+                      "originalRequest": {
+                        "method": "POST",
+                        "header": [
+                          {
+                            "key": "Content-Type",
+                            "value": "application/json"
+                          },
+                          {
+                            "key": "Accept",
+                            "value": "application/json"
+                          },
+                          {
+                            "key": "X-API-Key",
+                            "value": "<API Key>",
+                            "description": "Added as a part of security scheme: apikey"
+                          }
+                        ],
+                        "body": {
+                          "mode": "raw",
+                          "raw": "{\n  \"paymentMethod\": \"wire\",\n  \"amount\": 1312.6719556748867,\n  \"payeeName\": \"string\",\n  \"payeeAccountId\": \"string\"\n}",
+                          "options": {
+                            "raw": {
+                              "language": "json"
+                            }
+                          }
+                        },
+                        "url": {
+                          "raw": "{{baseUrl}}/claims/:claimId/settlement",
+                          "host": [
+                            "{{baseUrl}}"
+                          ],
+                          "path": [
+                            "claims",
+                            ":claimId",
+                            "settlement"
+                          ],
+                          "variable": [
+                            {
+                              "key": "claimId",
+                              "value": "string"
+                            }
+                          ]
+                        }
+                      },
+                      "status": "Created",
+                      "code": 201,
+                      "_postman_previewlanguage": "json",
+                      "header": [
+                        {
+                          "key": "Content-Type",
+                          "value": "application/json"
+                        }
+                      ],
+                      "cookie": [],
+                      "responseTime": null,
+                      "body": "{\n  \"claimId\": \"string\",\n  \"amount\": 7622.2369354218245,\n  \"paymentMethod\": \"string\",\n  \"status\": \"processing\",\n  \"initiatedAt\": \"1982-01-11T04:41:50.775Z\",\n  \"completedAt\": \"1948-08-10T07:30:00.345Z\",\n  \"referenceNumber\": \"string\"\n}",
+                      "createdAt": "2026-12-12T22:20:03.000Z",
+                      "updatedAt": "2026-12-12T22:20:03.000Z",
+                      "uid": "60848297-7589a2e5-e27b-4801-a105-76d5d9d7d88c"
+                    },
+                    {
+                      "id": "8512a6ae-d5c7-4608-b140-e404941bbdc3",
+                      "name": "Claim not eligible for settlement",
+                      "originalRequest": {
+                        "method": "POST",
+                        "header": [
+                          {
+                            "key": "Content-Type",
+                            "value": "application/json"
+                          },
+                          {
+                            "key": "X-API-Key",
+                            "value": "<API Key>",
+                            "description": "Added as a part of security scheme: apikey"
+                          }
+                        ],
+                        "body": {
+                          "mode": "raw",
+                          "raw": "{\n  \"paymentMethod\": \"wire\",\n  \"amount\": 1312.6719556748867,\n  \"payeeName\": \"string\",\n  \"payeeAccountId\": \"string\"\n}",
+                          "options": {
+                            "raw": {
+                              "language": "json"
+                            }
+                          }
+                        },
+                        "url": {
+                          "raw": "{{baseUrl}}/claims/:claimId/settlement",
+                          "host": [
+                            "{{baseUrl}}"
+                          ],
+                          "path": [
+                            "claims",
+                            ":claimId",
+                            "settlement"
+                          ],
+                          "variable": [
+                            {
+                              "key": "claimId",
+                              "value": "string"
+                            }
+                          ]
+                        }
+                      },
+                      "status": "Bad Request",
+                      "code": 400,
+                      "_postman_previewlanguage": "text",
+                      "header": [],
+                      "cookie": [],
+                      "responseTime": null,
+                      "body": "",
+                      "createdAt": "2026-12-12T22:20:03.000Z",
+                      "updatedAt": "2026-12-12T22:20:03.000Z",
+                      "uid": "60848297-8512a6ae-d5c7-4608-b140-e404941bbdc3"
+                    },
+                    {
+                      "id": "f21cc8c8-b782-41e2-b81a-278ebe772668",
+                      "name": "Claim not found",
+                      "originalRequest": {
+                        "method": "POST",
+                        "header": [
+                          {
+                            "key": "Content-Type",
+                            "value": "application/json"
+                          },
+                          {
+                            "key": "X-API-Key",
+                            "value": "<API Key>",
+                            "description": "Added as a part of security scheme: apikey"
+                          }
+                        ],
+                        "body": {
+                          "mode": "raw",
+                          "raw": "{\n  \"paymentMethod\": \"wire\",\n  \"amount\": 1312.6719556748867,\n  \"payeeName\": \"string\",\n  \"payeeAccountId\": \"string\"\n}",
+                          "options": {
+                            "raw": {
+                              "language": "json"
+                            }
+                          }
+                        },
+                        "url": {
+                          "raw": "{{baseUrl}}/claims/:claimId/settlement",
+                          "host": [
+                            "{{baseUrl}}"
+                          ],
+                          "path": [
+                            "claims",
+                            ":claimId",
+                            "settlement"
+                          ],
+                          "variable": [
+                            {
+                              "key": "claimId",
+                              "value": "string"
+                            }
+                          ]
+                        }
+                      },
+                      "status": "Not Found",
+                      "code": 404,
+                      "_postman_previewlanguage": "text",
+                      "header": [],
+                      "cookie": [],
+                      "responseTime": null,
+                      "body": "",
+                      "createdAt": "2026-12-12T22:20:03.000Z",
+                      "updatedAt": "2026-12-12T22:20:03.000Z",
+                      "uid": "60848297-f21cc8c8-b782-41e2-b81a-278ebe772668"
+                    }
+                  ],
+                  "createdAt": "2026-12-12T22:20:03.000Z",
+                  "updatedAt": "2026-12-12T22:20:03.000Z",
+                  "uid": "60848297-c3ce2c18-128b-4d02-a8a3-586b95e94d88"
+                },
+                {
+                  "name": "Get settlement status",
+                  "id": "8b7a246a-0441-47c0-a8dd-4181da5e3c63",
+                  "request": {
+                    "method": "GET",
+                    "header": [
+                      {
+                        "key": "Accept",
+                        "value": "application/json"
+                      }
+                    ],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "",
+                      "options": {
+                        "raw": {
+                          "language": "text"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "{{baseUrl}}/claims/:claimId/settlement",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "claims",
+                        ":claimId",
+                        "settlement"
+                      ],
+                      "variable": [
+                        {
+                          "id": "80650273-abd3-45aa-bb28-64909bdb125f",
+                          "key": "claimId",
+                          "value": "string"
+                        }
+                      ]
+                    }
+                  },
+                  "response": [
+                    {
+                      "id": "b09f3727-3b2f-4e7f-b1b6-5c29e439f74d",
+                      "name": "Settlement details",
+                      "originalRequest": {
+                        "method": "GET",
+                        "header": [
+                          {
+                            "key": "Accept",
+                            "value": "application/json"
+                          },
+                          {
+                            "key": "X-API-Key",
+                            "value": "<API Key>",
+                            "description": "Added as a part of security scheme: apikey"
+                          }
+                        ],
+                        "body": {
+                          "mode": "raw",
+                          "raw": "",
+                          "options": {
+                            "raw": {
+                              "language": "text"
+                            }
+                          }
+                        },
+                        "url": {
+                          "raw": "{{baseUrl}}/claims/:claimId/settlement",
+                          "host": [
+                            "{{baseUrl}}"
+                          ],
+                          "path": [
+                            "claims",
+                            ":claimId",
+                            "settlement"
+                          ],
+                          "variable": [
+                            {
+                              "key": "claimId",
+                              "value": "string"
+                            }
+                          ]
+                        }
+                      },
+                      "status": "OK",
+                      "code": 200,
+                      "_postman_previewlanguage": "json",
+                      "header": [
+                        {
+                          "key": "Content-Type",
+                          "value": "application/json"
+                        }
+                      ],
+                      "cookie": [],
+                      "responseTime": null,
+                      "body": "{\n  \"claimId\": \"string\",\n  \"amount\": 7622.2369354218245,\n  \"paymentMethod\": \"string\",\n  \"status\": \"processing\",\n  \"initiatedAt\": \"1982-01-11T04:41:50.775Z\",\n  \"completedAt\": \"1948-08-10T07:30:00.345Z\",\n  \"referenceNumber\": \"string\"\n}",
+                      "createdAt": "2026-12-12T22:20:03.000Z",
+                      "updatedAt": "2026-12-12T22:20:03.000Z",
+                      "uid": "60848297-b09f3727-3b2f-4e7f-b1b6-5c29e439f74d"
+                    },
+                    {
+                      "id": "470d9b66-53da-415c-a71f-4ce1bbf89f35",
+                      "name": "No settlement found for this claim",
+                      "originalRequest": {
+                        "method": "GET",
+                        "header": [
+                          {
+                            "key": "X-API-Key",
+                            "value": "<API Key>",
+                            "description": "Added as a part of security scheme: apikey"
+                          }
+                        ],
+                        "body": {
+                          "mode": "raw",
+                          "raw": "",
+                          "options": {
+                            "raw": {
+                              "language": "text"
+                            }
+                          }
+                        },
+                        "url": {
+                          "raw": "{{baseUrl}}/claims/:claimId/settlement",
+                          "host": [
+                            "{{baseUrl}}"
+                          ],
+                          "path": [
+                            "claims",
+                            ":claimId",
+                            "settlement"
+                          ],
+                          "variable": [
+                            {
+                              "key": "claimId",
+                              "value": "string"
+                            }
+                          ]
+                        }
+                      },
+                      "status": "Not Found",
+                      "code": 404,
+                      "_postman_previewlanguage": "text",
+                      "header": [],
+                      "cookie": [],
+                      "responseTime": null,
+                      "body": "",
+                      "createdAt": "2026-12-12T22:20:03.000Z",
+                      "updatedAt": "2026-12-12T22:20:03.000Z",
+                      "uid": "60848297-470d9b66-53da-415c-a71f-4ce1bbf89f35"
+                    }
+                  ],
+                  "createdAt": "2026-12-12T22:20:03.000Z",
+                  "updatedAt": "2026-12-12T22:20:03.000Z",
+                  "uid": "60848297-8b7a246a-0441-47c0-a8dd-4181da5e3c63"
+                }
+              ],
+              "id": "afff4e75-2a42-4936-9bce-fc028ee3b03b",
+              "createdAt": "2026-12-12T22:20:03.000Z",
+              "updatedAt": "2026-12-12T22:20:03.000Z",
+              "uid": "60848297-afff4e75-2a42-4936-9bce-fc028ee3b03b"
+            },
+            {
+              "name": "Get claim details",
+              "id": "123222f6-b3b1-49cf-a791-e495faf9d5da",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "",
+                  "options": {
+                    "raw": {
+                      "language": "text"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/claims/:claimId",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "claims",
+                    ":claimId"
+                  ],
+                  "variable": [
+                    {
+                      "id": "4c09250d-f128-4550-88ba-e76c90747243",
+                      "key": "claimId",
+                      "value": "string"
+                    }
+                  ]
+                }
+              },
+              "response": [
+                {
+                  "id": "b69e7a99-854d-4a09-a152-853f98625110",
+                  "name": "Claim details",
+                  "originalRequest": {
+                    "method": "GET",
+                    "header": [
+                      {
+                        "key": "Accept",
+                        "value": "application/json"
+                      },
+                      {
+                        "key": "X-API-Key",
+                        "value": "<API Key>",
+                        "description": "Added as a part of security scheme: apikey"
+                      }
+                    ],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "",
+                      "options": {
+                        "raw": {
+                          "language": "text"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "{{baseUrl}}/claims/:claimId",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "claims",
+                        ":claimId"
+                      ],
+                      "variable": [
+                        {
+                          "key": "claimId",
+                          "value": "string"
+                        }
+                      ]
+                    }
+                  },
+                  "status": "OK",
+                  "code": 200,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    }
+                  ],
+                  "cookie": [],
+                  "responseTime": null,
+                  "body": "{\n  \"id\": \"string\",\n  \"policyId\": \"string\",\n  \"lineOfBusiness\": \"string\",\n  \"status\": \"under_investigation\",\n  \"incidentDate\": \"1956-09-27\",\n  \"description\": \"string\",\n  \"estimatedDamage\": 8668.456254526973,\n  \"filedAt\": \"1947-07-28T16:55:24.856Z\",\n  \"updatedAt\": \"2018-09-20T16:58:10.781Z\",\n  \"assignedAdjuster\": \"string\",\n  \"adjudication\": {\n    \"claimId\": \"string\",\n    \"decision\": \"string\",\n    \"approvedAmount\": 1726.4342564158142,\n    \"adjudicatedAt\": \"1964-01-30T17:19:47.082Z\",\n    \"adjusterNotes\": \"string\"\n  },\n  \"settlement\": {\n    \"claimId\": \"string\",\n    \"amount\": 5288.557272870094,\n    \"paymentMethod\": \"string\",\n    \"status\": \"completed\",\n    \"initiatedAt\": \"1948-09-12T01:57:08.988Z\",\n    \"completedAt\": \"1995-04-24T15:23:25.757Z\",\n    \"referenceNumber\": \"string\"\n  }\n}",
+                  "createdAt": "2026-12-12T22:20:03.000Z",
+                  "updatedAt": "2026-12-12T22:20:03.000Z",
+                  "uid": "60848297-b69e7a99-854d-4a09-a152-853f98625110"
+                },
+                {
+                  "id": "918be9d8-c2c5-46ad-b859-7b26b8a742ad",
+                  "name": "Claim not found",
+                  "originalRequest": {
+                    "method": "GET",
+                    "header": [
+                      {
+                        "key": "X-API-Key",
+                        "value": "<API Key>",
+                        "description": "Added as a part of security scheme: apikey"
+                      }
+                    ],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "",
+                      "options": {
+                        "raw": {
+                          "language": "text"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "{{baseUrl}}/claims/:claimId",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "claims",
+                        ":claimId"
+                      ],
+                      "variable": [
+                        {
+                          "key": "claimId",
+                          "value": "string"
+                        }
+                      ]
+                    }
+                  },
+                  "status": "Not Found",
+                  "code": 404,
+                  "_postman_previewlanguage": "text",
+                  "header": [],
+                  "cookie": [],
+                  "responseTime": null,
+                  "body": "",
+                  "createdAt": "2026-12-12T22:20:03.000Z",
+                  "updatedAt": "2026-12-12T22:20:03.000Z",
+                  "uid": "60848297-918be9d8-c2c5-46ad-b859-7b26b8a742ad"
+                }
+              ],
+              "createdAt": "2026-12-12T22:20:03.000Z",
+              "updatedAt": "2026-12-12T22:20:03.000Z",
+              "uid": "60848297-123222f6-b3b1-49cf-a791-e495faf9d5da"
+            }
+          ],
+          "id": "33e0a01e-390f-462f-9a1d-9f141db1a1c8",
+          "createdAt": "2026-12-12T22:20:03.000Z",
+          "updatedAt": "2026-12-12T22:20:03.000Z",
+          "uid": "60848297-33e0a01e-390f-462f-9a1d-9f141db1a1c8"
+        },
+        {
+          "name": "File a new claim",
+          "id": "0887154c-1d5d-4adc-9714-5ce280d3cfb6",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"policyId\": \"pol_auto_12345\",\n  \"lineOfBusiness\": \"auto\",\n  \"incidentDate\": \"2026-02-15\",\n  \"description\": \"Rear-end collision at intersection\",\n  \"estimatedDamage\": 8500,\n  \"claimantContact\": {\n    \"name\": \"Jane Smith\",\n    \"phone\": \"+1-555-0123\",\n    \"email\": \"jane.smith@example.com\"\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/claims",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "claims"
+              ]
+            },
+            "description": "Creates a new insurance claim with incident details, policy reference,\nand initial damage assessment. Triggers automated triage and routing.\n\n**Business Rules:**\n- Policy must be active and in good standing\n- Claim must be filed within 90 days of incident date\n- One claim per incident per policy (duplicates rejected)\n"
+          },
+          "response": [
+            {
+              "id": "f19c8487-f2cc-4015-88a1-2bc96302766f",
+              "name": "Claim filed successfully",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "X-API-Key",
+                    "value": "<API Key>",
+                    "description": "Added as a part of security scheme: apikey"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"policyId\": \"pol_auto_12345\",\n  \"lineOfBusiness\": \"auto\",\n  \"incidentDate\": \"2026-02-15\",\n  \"description\": \"Rear-end collision at intersection\",\n  \"estimatedDamage\": 8500,\n  \"claimantContact\": {\n    \"name\": \"Jane Smith\",\n    \"phone\": \"+1-555-0123\",\n    \"email\": \"jane.smith@example.com\"\n  }\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/claims",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "claims"
+                  ]
+                }
+              },
+              "status": "Created",
+              "code": 201,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "responseTime": null,
+              "body": "{\n  \"id\": \"string\",\n  \"policyId\": \"string\",\n  \"lineOfBusiness\": \"string\",\n  \"status\": \"under_investigation\",\n  \"incidentDate\": \"1956-09-27\",\n  \"description\": \"string\",\n  \"estimatedDamage\": 8668.456254526973,\n  \"filedAt\": \"1947-07-28T16:55:24.856Z\",\n  \"updatedAt\": \"2018-09-20T16:58:10.781Z\",\n  \"assignedAdjuster\": \"string\",\n  \"adjudication\": {\n    \"claimId\": \"string\",\n    \"decision\": \"string\",\n    \"approvedAmount\": 1726.4342564158142,\n    \"adjudicatedAt\": \"1964-01-30T17:19:47.082Z\",\n    \"adjusterNotes\": \"string\"\n  },\n  \"settlement\": {\n    \"claimId\": \"string\",\n    \"amount\": 5288.557272870094,\n    \"paymentMethod\": \"string\",\n    \"status\": \"completed\",\n    \"initiatedAt\": \"1948-09-12T01:57:08.988Z\",\n    \"completedAt\": \"1995-04-24T15:23:25.757Z\",\n    \"referenceNumber\": \"string\"\n  }\n}",
+              "createdAt": "2026-12-12T22:20:03.000Z",
+              "updatedAt": "2026-12-12T22:20:03.000Z",
+              "uid": "60848297-f19c8487-f2cc-4015-88a1-2bc96302766f"
+            },
+            {
+              "id": "605de12e-c0e3-42be-8ca0-01bdbc726799",
+              "name": "Invalid claim data",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "X-API-Key",
+                    "value": "<API Key>",
+                    "description": "Added as a part of security scheme: apikey"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"policyId\": \"pol_auto_12345\",\n  \"lineOfBusiness\": \"auto\",\n  \"incidentDate\": \"2026-02-15\",\n  \"description\": \"Rear-end collision at intersection\",\n  \"estimatedDamage\": 8500,\n  \"claimantContact\": {\n    \"name\": \"Jane Smith\",\n    \"phone\": \"+1-555-0123\",\n    \"email\": \"jane.smith@example.com\"\n  }\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/claims",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "claims"
+                  ]
+                }
+              },
+              "status": "Bad Request",
+              "code": 400,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "responseTime": null,
+              "body": "{\n  \"code\": \"string\",\n  \"message\": \"string\",\n  \"details\": {}\n}",
+              "createdAt": "2026-12-12T22:20:03.000Z",
+              "updatedAt": "2026-12-12T22:20:03.000Z",
+              "uid": "60848297-605de12e-c0e3-42be-8ca0-01bdbc726799"
+            },
+            {
+              "id": "b34c04ce-0793-435a-aace-57e8ce7e59fe",
+              "name": "Duplicate claim for this incident",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "X-API-Key",
+                    "value": "<API Key>",
+                    "description": "Added as a part of security scheme: apikey"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"policyId\": \"pol_auto_12345\",\n  \"lineOfBusiness\": \"auto\",\n  \"incidentDate\": \"2026-02-15\",\n  \"description\": \"Rear-end collision at intersection\",\n  \"estimatedDamage\": 8500,\n  \"claimantContact\": {\n    \"name\": \"Jane Smith\",\n    \"phone\": \"+1-555-0123\",\n    \"email\": \"jane.smith@example.com\"\n  }\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/claims",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "claims"
+                  ]
+                }
+              },
+              "status": "Conflict",
+              "code": 409,
+              "_postman_previewlanguage": "text",
+              "header": [],
+              "cookie": [],
+              "responseTime": null,
+              "body": "",
+              "createdAt": "2026-12-12T22:20:03.000Z",
+              "updatedAt": "2026-12-12T22:20:03.000Z",
+              "uid": "60848297-b34c04ce-0793-435a-aace-57e8ce7e59fe"
+            }
+          ],
+          "createdAt": "2026-12-12T22:20:03.000Z",
+          "updatedAt": "2026-12-12T22:20:03.000Z",
+          "uid": "60848297-0887154c-1d5d-4adc-9714-5ce280d3cfb6"
+        },
+        {
+          "name": "List claims",
+          "id": "0928fbd9-9047-45fd-b3b2-94c38902afe6",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "",
+              "options": {
+                "raw": {
+                  "language": "text"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/claims?status=triaged&lineOfBusiness=workers_comp&filedAfter=1956-02-13&filedBefore=1956-02-13&limit=25&offset=0",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "claims"
+              ],
+              "query": [
+                {
+                  "key": "status",
+                  "value": "triaged"
+                },
+                {
+                  "key": "lineOfBusiness",
+                  "value": "workers_comp"
+                },
+                {
+                  "key": "filedAfter",
+                  "value": "1956-02-13"
+                },
+                {
+                  "key": "filedBefore",
+                  "value": "1956-02-13"
+                },
+                {
+                  "key": "limit",
+                  "value": "25"
+                },
+                {
+                  "key": "offset",
+                  "value": "0"
+                }
+              ]
+            },
+            "description": "Returns paginated claims with optional filtering by status, line of business, or date range."
+          },
+          "response": [
+            {
+              "id": "c25d6e0e-57ca-4e01-8c46-3334c5527233",
+              "name": "List of claims",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "X-API-Key",
+                    "value": "<API Key>",
+                    "description": "Added as a part of security scheme: apikey"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "",
+                  "options": {
+                    "raw": {
+                      "language": "text"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/claims?status=triaged&lineOfBusiness=workers_comp&filedAfter=1956-02-13&filedBefore=1956-02-13&limit=25&offset=0",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "claims"
+                  ],
+                  "query": [
+                    {
+                      "key": "status",
+                      "value": "triaged"
+                    },
+                    {
+                      "key": "lineOfBusiness",
+                      "value": "workers_comp"
+                    },
+                    {
+                      "key": "filedAfter",
+                      "value": "1956-02-13"
+                    },
+                    {
+                      "key": "filedBefore",
+                      "value": "1956-02-13"
+                    },
+                    {
+                      "key": "limit",
+                      "value": "25"
+                    },
+                    {
+                      "key": "offset",
+                      "value": "0"
+                    }
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "responseTime": null,
+              "body": "{\n  \"data\": [\n    {\n      \"id\": \"string\",\n      \"policyId\": \"string\",\n      \"lineOfBusiness\": \"string\",\n      \"status\": \"adjudicated\",\n      \"incidentDate\": \"2004-05-24\",\n      \"description\": \"string\",\n      \"estimatedDamage\": 2899.734126403928,\n      \"filedAt\": \"2023-06-12T18:17:18.144Z\",\n      \"updatedAt\": \"2025-11-25T16:05:47.656Z\",\n      \"assignedAdjuster\": \"string\",\n      \"adjudication\": {\n        \"claimId\": \"string\",\n        \"decision\": \"string\",\n        \"approvedAmount\": 6966.839712113142,\n        \"adjudicatedAt\": \"1957-11-21T04:12:31.335Z\",\n        \"adjusterNotes\": \"string\"\n      },\n      \"settlement\": {\n        \"claimId\": \"string\",\n        \"amount\": 4410.94558686018,\n        \"paymentMethod\": \"string\",\n        \"status\": \"initiated\",\n        \"initiatedAt\": \"1998-10-12T13:08:09.210Z\",\n        \"completedAt\": \"1994-08-27T10:24:56.347Z\",\n        \"referenceNumber\": \"string\"\n      }\n    },\n    {\n      \"id\": \"string\",\n      \"policyId\": \"string\",\n      \"lineOfBusiness\": \"string\",\n      \"status\": \"under_investigation\",\n      \"incidentDate\": \"1958-07-05\",\n      \"description\": \"string\",\n      \"estimatedDamage\": 5822.087959386408,\n      \"filedAt\": \"2026-04-26T10:20:12.669Z\",\n      \"updatedAt\": \"1975-11-30T18:14:43.970Z\",\n      \"assignedAdjuster\": \"string\",\n      \"adjudication\": {\n        \"claimId\": \"string\",\n        \"decision\": \"string\",\n        \"approvedAmount\": 3567.9915826767683,\n        \"adjudicatedAt\": \"2021-04-07T21:26:53.894Z\",\n        \"adjusterNotes\": \"string\"\n      },\n      \"settlement\": {\n        \"claimId\": \"string\",\n        \"amount\": 3845.7798212766647,\n        \"paymentMethod\": \"string\",\n        \"status\": \"initiated\",\n        \"initiatedAt\": \"2022-05-06T14:04:38.876Z\",\n        \"completedAt\": \"1985-05-08T00:12:43.741Z\",\n        \"referenceNumber\": \"string\"\n      }\n    }\n  ],\n  \"total\": 8667,\n  \"limit\": 3006,\n  \"offset\": 9566\n}",
+              "createdAt": "2026-12-12T22:20:03.000Z",
+              "updatedAt": "2026-12-12T22:20:03.000Z",
+              "uid": "60848297-c25d6e0e-57ca-4e01-8c46-3334c5527233"
+            }
+          ],
+          "createdAt": "2026-12-12T22:20:03.000Z",
+          "updatedAt": "2026-12-12T22:20:03.000Z",
+          "uid": "60848297-0928fbd9-9047-45fd-b3b2-94c38902afe6"
+        }
+      ],
+      "id": "087e2efc-64f0-492b-a377-bf3aedbf3563",
+      "createdAt": "2026-12-12T22:20:03.000Z",
+      "updatedAt": "2026-12-12T22:20:03.000Z",
+      "uid": "60848297-087e2efc-64f0-492b-a377-bf3aedbf3563"
+    },
+    {
+      "name": "health",
+      "item": [
+        {
+          "name": "Service health check",
+          "id": "de7f8d39-feed-4dab-96b3-8283b9a21500",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "",
+              "options": {
+                "raw": {
+                  "language": "text"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/health",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "health"
+              ]
+            }
+          },
+          "response": [
+            {
+              "id": "e6f819a4-ec77-4ed8-9205-50c8a382a2a0",
+              "name": "Service is healthy",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "X-API-Key",
+                    "value": "<API Key>",
+                    "description": "Added as a part of security scheme: apikey"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "",
+                  "options": {
+                    "raw": {
+                      "language": "text"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/health",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "health"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "responseTime": null,
+              "body": "{\n  \"status\": \"unhealthy\",\n  \"version\": \"string\",\n  \"uptime\": \"string\"\n}",
+              "createdAt": "2026-12-12T22:20:03.000Z",
+              "updatedAt": "2026-12-12T22:20:03.000Z",
+              "uid": "60848297-e6f819a4-ec77-4ed8-9205-50c8a382a2a0"
+            }
+          ],
+          "createdAt": "2026-12-12T22:20:03.000Z",
+          "updatedAt": "2026-12-12T22:20:03.000Z",
+          "uid": "60848297-de7f8d39-feed-4dab-96b3-8283b9a21500"
+        }
+      ],
+      "id": "9ca5aabe-fcb5-49c4-a382-5366f001635e",
+      "createdAt": "2026-12-12T22:20:03.000Z",
+      "updatedAt": "2026-12-12T22:20:03.000Z",
+      "uid": "60848297-9ca5aabe-fcb5-49c4-a382-5366f001635e"
+    }
+  ],
+  "auth": {
+    "type": "apikey",
+    "apikey": [
+      {
+        "key": "key",
+        "value": "X-API-Key",
+        "type": "string"
+      },
+      {
+        "key": "value",
+        "value": "{{apiKey}}",
+        "type": "string"
+      },
+      {
+        "key": "in",
+        "value": "header",
+        "type": "string"
+      }
+    ]
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "https://claims-api.example.com/v3"
+    }
+  ]
+}

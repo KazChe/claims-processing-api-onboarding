@@ -13,7 +13,10 @@ Onboarding Claims took one copy of the Payments workflow with six values
 changed and two runs. The first run created the workspace, the spec in Spec
 Hub, three collections, three environments, a mock and a monitor, and wrote
 the generated files back to this repo. The second run, pointed at the mock,
-reused everything and produced test results.
+reused everything and produced test results. Those results are not in
+Postman. The action runs the collections with the Postman CLI inside the
+GitHub job and attaches the JUnit output to the run as an artifact, under
+"Artifacts" at the bottom of the run page.
 
 The workflow is the same. The service knowledge is not. Auth, environment
 URLs, spec quality and CI platform all differ, and every one of those
