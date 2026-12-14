@@ -25,7 +25,7 @@ description: |-
 variables:
   baseUrl: https://claims-api.example.com/v3
 auth:
-  - id: 937b1ce4-8b80-44b8-aa2b-e2b61a3dc0d1
+  - id: 75e9fabd-a735-4e44-bbb5-de1146ea02bb
     type: apikey
     name: apikey auth
     credentials:
